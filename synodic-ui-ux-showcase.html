@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark"/>
+<link rel="icon" href="data:,"/>
+<title>Synodic UI / UX Showcase — One Aesthetic, Five Worlds</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#04070d;--bg2:#0a1220;--panel:rgba(13,22,38,.78);--panel2:rgba(255,255,255,.06);--line:rgba(0,240,255,.22);--cyan:#00e5ff;--cyan2:#67f7ff;--pink:#ff2ea6;--gold:#d4af37;--gold2:#f5d67b;--gold3:#8a6d1f;--text:#eef6ff;--muted:#9fb3c8;--green:#2dff8f;--amber:#ffb020;--red:#ff4d6d;--radius:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(900px 500px at 15% -5%,rgba(0,229,255,.18),transparent 60%),radial-gradient(800px 500px at 90% 0%,rgba(255,46,166,.14),transparent 60%),radial-gradient(600px 600px at 50% 110%,rgba(212,175,55,.12),transparent 60%),linear-gradient(180deg,#050a14,#03050a);z-index:-2}
+body:after{content:"";position:fixed;inset:0;background:repeating-linear-gradient(90deg,transparent 0 110px,rgba(255,255,255,.025) 110px 112px,transparent 112px 230px);z-index:-1;pointer-events:none}
+a{color:inherit}button{font:inherit;cursor:pointer;min-height:44px}
+.topbar{position:sticky;top:12px;z-index:50;margin:12px auto 0;max-width:1180px;width:calc(100% - 24px);display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(5,10,20,.82);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.09);border-radius:999px;padding:8px 10px 8px 18px}
+.logo{font-weight:800;letter-spacing:.14em;font-size:13px}.logo b{color:var(--cyan)} .logo span{color:var(--gold2)}
+.topnav{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.topnav button{border:1px solid transparent;background:transparent;color:var(--muted);padding:8px 12px;border-radius:999px;font-weight:700;font-size:13px}.topnav button.active,.topnav button:hover{background:rgba(0,229,255,.12);color:#fff;border-color:var(--line)}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 18px 70px}
+.hero{text-align:center;padding:38px 10px 10px}.hero h1{font-family:Cinzel,serif;font-size:clamp(38px,7vw,76px);line-height:.95;margin:14px 0 14px;letter-spacing:.02em}.hero h1 em{font-style:normal;color:var(--cyan);text-shadow:0 0 28px rgba(0,229,255,.55)} .hero h1 .gold{color:var(--gold2);text-shadow:0 0 24px rgba(212,175,55,.35)}
+.hero p{max-width:720px;margin:0 auto;color:var(--muted);font-size:17px;line-height:1.6}
+.kicker{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(212,175,55,.35);color:var(--gold2);background:rgba(212,175,55,.08);padding:8px 14px;border-radius:999px;font-size:12px;letter-spacing:.18em;font-weight:800}
+.legend{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:20px}.pill{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);padding:8px 12px;border-radius:999px;font-size:13px;font-weight:700;color:#dbeafe}
+.gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:34px}
+.gcard{grid-column:span 6;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.1);border-radius:26px;overflow:hidden;text-align:left;padding:0;color:inherit}
+.gcard.wide{grid-column:span 12}
+.gcard:hover{border-color:rgba(0,229,255,.45)}
+.gvisual{height:210px;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 45%,rgba(0,229,255,.18),transparent 55%),linear-gradient(180deg,#0b1628,#050910)}
+.gvisual:before{content:"";position:absolute;inset:14px;border:1px solid rgba(212,175,55,.45);border-radius:16px;pointer-events:none}
+.orbit{width:150px;height:150px;border-radius:50%;border:2px solid var(--cyan);position:relative;box-shadow:0 0 30px rgba(0,229,255,.35),inset 0 0 30px rgba(0,229,255,.12);animation:spin 14s linear infinite}
+.orbit:before{content:"";position:absolute;inset:22px;border-radius:50%;border:2px solid var(--pink);box-shadow:0 0 22px rgba(255,46,166,.4)}
+.orbit:after{content:"";position:absolute;inset:48px;border-radius:50%;background:radial-gradient(circle,var(--gold2),var(--gold) 55%,#5c4300);box-shadow:0 0 24px rgba(212,175,55,.7)}
+.orbit i{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--cyan2);top:-6px;left:50%;box-shadow:0 0 12px var(--cyan)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.gbody{padding:20px}.gbody h3{font-family:Cinzel,serif;font-size:26px;margin:4px 0 6px;letter-spacing:.06em}.gbody p{color:var(--muted);line-height:1.55;margin:0 0 16px}.tag{font-size:11px;letter-spacing:.18em;font-weight:800;color:var(--cyan)}
+.openbtn{width:100%;border:0;border-radius:14px;padding:13px;background:linear-gradient(90deg,var(--cyan),#00b8d9);color:#001018;font-weight:900;letter-spacing:.04em}
+.openbtn.goldb{background:linear-gradient(90deg,var(--gold2),var(--gold));color:#221a00}
+/* DEMO FRAME */
+.view{display:none}.view.active{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.backbtn{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:10px 16px;font-weight:800;margin:18px 0}
+.demo{background:linear-gradient(180deg,rgba(16,28,48,.92),rgba(5,9,16,.96));border:1px solid rgba(212,175,55,.5);border-radius:28px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 6px rgba(212,175,55,.08),0 0 60px rgba(0,229,255,.08);position:relative}
+.demo:before{content:"✦  ◆  ✦";position:absolute;top:10px;left:50%;transform:translateX(-50%);color:var(--gold);font-size:11px;letter-spacing:.6em;opacity:.8;z-index:2}
+.demo-top{display:flex;justify-content:space-between;align-items:center;padding:22px 20px 14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.demo-top strong{letter-spacing:.14em;font-size:14px}.demo-top strong span{color:var(--cyan)}
+.avatar{width:38px;height:38px;border-radius:50%;background:conic-gradient(from 20deg,var(--cyan),var(--pink),var(--gold),var(--cyan));display:grid;place-items:center;font-weight:900;color:#000;font-size:13px;border:2px solid rgba(255,255,255,.7)}
+.demo-grid{display:grid;grid-template-columns:220px 1fr 280px;gap:16px;padding:18px}
+.panel{background:var(--panel);border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:16px;backdrop-filter:blur(12px)}
+.panel h4{margin:0 0 12px;font-size:11px;letter-spacing:.18em;color:var(--muted)}
+.statpill{display:block;width:100%;text-align:left;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#fff;border-radius:12px;padding:11px 12px;margin-bottom:9px;font-weight:700;font-size:13px;line-height:1.35}
+.statpill small{display:block;color:var(--muted);font-weight:600}.statpill.active{border-color:var(--cyan);background:rgba(0,229,255,.12)}
+.center-card{text-align:center;background:radial-gradient(circle at 50% 30%,rgba(0,229,255,.12),transparent 60%),linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(212,175,55,.55);border-radius:22px;padding:22px 16px;position:relative;overflow:hidden}
+.center-card:before,.center-card:after{content:"❧";position:absolute;color:var(--gold);font-size:28px;opacity:.85}.center-card:before{top:10px;left:14px}.center-card:after{top:10px;right:14px;transform:scaleX(-1)}
+.big-orbit{width:210px;height:210px;margin:14px auto;border-radius:50%;border:3px solid var(--cyan);position:relative;display:grid;place-items:center;box-shadow:0 0 36px rgba(0,229,255,.3)}
+.big-orbit:before{content:"";position:absolute;inset:26px;border-radius:50%;border:2px solid var(--pink)}
+.big-orbit .core{text-align:center;z-index:1}.core b{font-family:JetBrains Mono,monospace;font-size:26px;display:block}.core span{color:var(--muted);font-size:12px;letter-spacing:.14em}
+.center-card h2{font-family:Cinzel,serif;letter-spacing:.12em;margin:6px 0 4px;font-size:28px}.center-card p{color:var(--muted);margin:4px 0}
+.actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}.btn{border-radius:999px;padding:11px 16px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#fff;font-weight:800}.btn.primary{background:var(--cyan);color:#00131a;border-color:var(--cyan)}.btn.gold{background:linear-gradient(90deg,var(--gold2),var(--gold));color:#211900;border:0}.btn.pink{background:var(--pink);border-color:var(--pink);color:#fff}
+.graph{width:100%;height:86px}.row{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:14px}.row:last-child{border:0}.row span{color:var(--muted)}
+.bottomnav{display:grid;grid-template-columns:repeat(5,1fr);background:rgba(0,0,0,.45);border-top:1px solid rgba(255,255,255,.08);padding:8px}.bottomnav button{background:transparent;border:0;color:var(--muted);font-weight:700;font-size:13px;border-radius:12px;padding:10px 4px}.bottomnav button.on{color:var(--cyan);box-shadow:inset 0 -2px 0 var(--cyan)}
+/* specific */
+.wave{display:flex;gap:4px;align-items:end;height:90px;margin:16px 0}.wave i{flex:1;background:linear-gradient(180deg,var(--cyan),var(--pink));border-radius:99px;min-height:12px}.playing .wave i{animation:eq .7s ease-in-out infinite alternate}@keyframes eq{from{transform:scaleY(.55)}to{transform:scaleY(1)}}
+input[type=range]{width:100%;accent-color:var(--cyan);min-height:36px}
+.tracks{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 10px;scroll-snap-type:x mandatory}.track{min-width:170px;scroll-snap-align:start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:14px;text-align:left;color:#fff}.track.active{border-color:var(--pink)}
+.stars{height:210px;border-radius:16px;background:radial-gradient(2px 2px at 20% 30%,#fff,transparent),radial-gradient(2px 2px at 70% 20%,#fff,transparent),radial-gradient(3px 3px at 55% 60%,var(--cyan2),transparent),radial-gradient(2px 2px at 85% 70%,#fff,transparent),radial-gradient(120px 120px at 50% 50%,rgba(255,46,166,.35),transparent 60%),linear-gradient(180deg,#07182e,#02040a);position:relative;overflow:hidden}.stars:after{content:"";position:absolute;inset:52px;border:1px solid rgba(0,229,255,.5);border-radius:50%}
+.scanring{width:200px;height:200px;margin:10px auto;border-radius:50%;border:8px solid rgba(255,255,255,.1);border-top-color:var(--cyan);display:grid;place-items:center;position:relative}.scanring.run{animation:spin 1s linear infinite}
+.result{font-weight:900;padding:8px 12px;border-radius:999px;display:inline-block}.g{background:rgba(45,255,143,.15);color:var(--green);border:1px solid rgba(45,255,143,.4)}.a{background:rgba(255,176,32,.15);color:var(--amber);border:1px solid rgba(255,176,32,.4)}.r{background:rgba(255,77,109,.15);color:var(--red);border:1px solid rgba(255,77,109,.4)}
+.toggle{display:flex;justify-content:space-between;align-items:center;width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#fff;border-radius:14px;padding:12px;margin-bottom:9px;font-weight:700}.toggle em{font-style:normal;width:46px;height:26px;border-radius:99px;background:#334155;position:relative;flex:none}.toggle em:after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s}.toggle.on em{background:var(--cyan)}.toggle.on em:after{left:23px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;background:#0e1a2e;color:#fff;border:1px solid var(--line);padding:13px 18px;border-radius:999px;font-weight:800;z-index:99;transition:.25s;pointer-events:none;max-width:calc(100% - 32px);text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+.foot{text-align:center;color:var(--muted);padding:28px 10px 0;line-height:1.6;font-size:14px}.foot b{color:#fff}
+@media(max-width:900px){.demo-grid{grid-template-columns:1fr}.gcard{grid-column:span 12}.topnav{display:none}.hero{padding-top:22px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="logo">SYNODIC <b>UI</b> · <span>UX SHOWCASE</span></div><nav class="topnav" aria-label="Designs">
+<button data-open="home" class="active">Gallery</button><button data-open="aurum">AURUM</button><button data-open="pulse">PULSE DECK</button><button data-open="twilight">TWILIGHT</button><button data-open="luma">LUMA SCAN</button><button data-open="halo">HALO STAY</button></nav></header>
+
+<main class="wrap">
+<!-- HOME -->
+<section class="view active" id="view-home">
+<div class="hero"><span class="kicker">✦ FLUORINE AESTHETIC · 5 LIVE DEMOS ✦</span><h1>One aesthetic.<br><em>Five</em> <span class="gold">different worlds.</span></h1><p>Dark marble hall, gold ornate frame, neon cyan &amp; pink orbitals, glass panels and AI graphs — the look from the Fluorine card, reimagined as banking, music, space, health and hospitality. Every demo below is clickable.</p>
+<div class="legend"><span class="pill">◉ Orbital controls</span><span class="pill">▦ Glass panels</span><span class="pill">⌁ AI prediction graphs</span><span class="pill">⬢ Pill stats</span><span class="pill">▭ Bottom nav</span></div></div>
+
+<div class="gallery">
+<article class="gcard"><div class="gvisual"><div class="orbit"><i></i></div></div><div class="gbody"><div class="tag">01 · LUXURY BANKING</div><h3>AURUM</h3><p>Gold vault card, orbital balance ring and AI spend predictions. Switch accounts, watch the ring and forecast change.</p><button class="openbtn goldb" data-open="aurum">Open AURUM Demo →</button></div></article>
+<article class="gcard"><div class="gvisual"><div class="orbit" style="border-color:var(--pink)"><i style="background:#fff"></i></div></div><div class="gbody"><div class="tag">02 · DJ / MUSIC STUDIO</div><h3>PULSE DECK</h3><p>Neon waveform, orbital EQ sliders and swipeable track cards. Press play — the deck comes alive.</p><button class="openbtn" data-open="pulse">Open PULSE DECK Demo →</button></div></article>
+<article class="gcard"><div class="gvisual"><div class="orbit"><i></i></div></div><div class="gbody"><div class="tag">03 · SPACE MISSION CONTROL</div><h3>TWILIGHT SCOPE</h3><p>Telescope view at the centre, orbital rings as controls and a live target list. Pick a target to retarget the scope.</p><button class="openbtn" data-open="twilight">Open TWILIGHT SCOPE →</button></div></article>
+<article class="gcard"><div class="gvisual"><div class="orbit" style="border-color:var(--green)"><i></i></div></div><div class="gbody"><div class="tag">04 · HEALTH SCANNER</div><h3>LUMA SCAN</h3><p>Animated scan ring, Green / Amber / Red result pills and a filterable history scroll. Run a real scan sequence.</p><button class="openbtn" data-open="luma">Open LUMA SCAN Demo →</button></div></article>
+<article class="gcard wide"><div class="gvisual" style="height:170px"><div class="orbit"><i></i></div></div><div class="gbody"><div class="tag">05 · HOTEL / SMART ROOM</div><h3>HALO STAY</h3><p>Room controls, lighting &amp; temperature orbitals and a live checkout card. Change the stay — the total updates instantly.</p><button class="openbtn goldb" data-open="halo">Open HALO STAY Demo →</button></div></article>
+</div>
+<p class="foot"><b>Synodic Labs — UI / UX Showcase.</b><br>Five clickable concepts sharing one visual language. Open any demo, tap around, then use the top bar to jump to the next world.</p>
+</section>
+
+<!-- 1 AURUM -->
+<section class="view" id="view-aurum"><button class="backbtn" data-open="home">← Back to Gallery</button>
+<div class="demo"><div class="demo-top"><strong>AURUM <span>PRIVATE</span></strong><div style="display:flex;gap:10px;align-items:center"><span style="color:var(--muted);font-size:13px">Vault Member</span><div class="avatar">A</div></div></div>
+<div class="demo-grid"><aside class="panel"><h4>ACCOUNTS</h4>
+<button class="statpill active" data-acct="124800" data-label="Total Balance">Everyday Vault<small>•• 4821 · Available now</small></button>
+<button class="statpill" data-acct="84200" data-label="Vault Reserve">Gold Reserve<small>•• 9904 · Locked yield 4.8%</small></button>
+<button class="statpill" data-acct="31950" data-label="Invest Balance">Invest Orbit<small>•• 1177 · +12.4% this year</small></button>
+<div class="pill" style="display:block;text-align:center;margin-top:10px">CARD STATUS: <b style="color:var(--green)">ACTIVE</b></div></aside>
+<div class="center-card"><p style="letter-spacing:.2em;color:var(--cyan);font-weight:800;font-size:11px">PRIVATE BANKING</p><div class="big-orbit"><div class="core"><span id="aurumLabel">TOTAL BALANCE</span><b id="aurumBal">$124,800</b><span>+ $2,340 THIS MONTH</span></div></div><h2>AURUM</h2><p>Gold Vault Card · •• 4821</p><div class="actions"><button class="btn gold" data-toast="Send flow opened — choose a recipient in AURUM">Send</button><button class="btn primary" data-toast="Vault transfer started">Move to Vault</button><button class="btn" data-toast="Card controls opened">Card Controls</button></div></div>
+<aside class="panel"><h4>AI SPEND PREDICTIONS</h4><div class="row"><span>Forecast</span><b>AI PREDICT ▾</b></div>
+<p style="font-size:13px;color:var(--muted)">Dining — likely $420 next week (92%)</p><svg class="graph" viewBox="0 0 240 80" preserveAspectRatio="none"><polyline points="0,62 50,55 100,38 150,34 200,18 240,12" fill="none" stroke="#00e5ff" stroke-width="3"/><circle cx="240" cy="12" r="4" fill="#f5d67b"/></svg>
+<p style="font-size:13px;color:var(--muted)">Travel — likely $1,180 in Dec (88%)</p><svg class="graph" viewBox="0 0 240 80" preserveAspectRatio="none"><polyline points="0,68 50,60 100,52 150,30 200,26 240,10" fill="none" stroke="#ff2ea6" stroke-width="3"/></svg>
+<div class="row"><span>Savings tip</span><b style="color:var(--green)">+$310 / mo</b></div></aside></div>
+<nav class="bottomnav"><button class="on">Home</button><button>Cards</button><button>Vault</button><button>Predict</button><button>Settings</button></nav></div></section>
+
+<!-- 2 PULSE -->
+<section class="view" id="view-pulse"><button class="backbtn" data-open="home">← Back to Gallery</button>
+<div class="demo" id="pulseDemo"><div class="demo-top"><strong>PULSE <span>DECK</span></strong><div class="avatar" style="background:linear-gradient(135deg,var(--pink),var(--cyan))">♪</div></div>
+<div class="demo-grid"><aside class="panel"><h4>ORBITAL EQ</h4><label>BASS <input type="range" min="0" max="100" value="72" class="eq"></label><label>TREBLE <input type="range" min="0" max="100" value="54" class="eq"></label><label>REVERB <input type="range" min="0" max="100" value="38" class="eq"></label><p id="eqRead" style="color:var(--muted);font-size:13px">Bass 72 · Treble 54 · Reverb 38</p></aside>
+<div class="center-card"><p style="letter-spacing:.2em;color:var(--pink);font-weight:800;font-size:11px">NOW PLAYING</p><div class="wave" id="wave"></div><h2 id="trackTitle">Nocturnal — Peshay</h2><p id="trackMeta">128 BPM · Drum &amp; Bass · 5:42</p><div class="actions"><button class="btn" data-toast="Previous track">⏮ Prev</button><button class="btn pink" id="playBtn">▶ Play Deck</button><button class="btn" data-toast="Next track queued">Next ⏭</button></div></div>
+<aside class="panel"><h4>TRACK CARDS — TAP TO LOAD</h4><div class="tracks" style="flex-direction:column;overflow:visible">
+<button class="track active" data-title="Nocturnal — Peshay" data-meta="128 BPM · Drum & Bass · 5:42"><b>Nocturnal</b><br><small style="color:var(--muted)">Peshay · 128 BPM</small></button>
+<button class="track" data-title="Raptor — DJ Trace & HLZ" data-meta="174 BPM · Drum & Bass · 6:10"><b>Raptor</b><br><small style="color:var(--muted)">DJ Trace &amp; HLZ · 174 BPM</small></button>
+<button class="track" data-title="Twilight Drive — Chandra" data-meta="122 BPM · Deep House · 4:48"><b>Twilight Drive</b><br><small style="color:var(--muted)">Chandra · 122 BPM</small></button></div></aside></div>
+<nav class="bottomnav"><button class="on">Deck</button><button>Library</button><button>Mixer</button><button>Live</button><button>Settings</button></nav></div></section>
+
+<!-- 3 TWILIGHT -->
+<section class="view" id="view-twilight"><button class="backbtn" data-open="home">← Back to Gallery</button>
+<div class="demo"><div class="demo-top"><strong>TWILIGHT <span>SCOPE</span></strong><div class="avatar">◎</div></div>
+<div class="demo-grid"><aside class="panel"><h4>TARGET LIST</h4>
+<button class="statpill active" data-target="Mars" data-info="Olympus Mons in view · Sol 214" data-coord="RA 18h 36m · Dec −24°">Mars<small>Planet · 225M km</small></button>
+<button class="statpill" data-target="Andromeda" data-info="M31 core resolved · Spiral arms visible" data-coord="RA 00h 42m · Dec +41°">Andromeda Galaxy<small>Galaxy · 2.5M ly</small></button>
+<button class="statpill" data-target="Europa" data-info="Ice lineae detected · Ocean world" data-coord="Jupiter system · Phase 0.62">Europa<small>Moon · 628M km</small></button>
+<button class="statpill" data-target="Orion Nebula" data-info="Star nursery · Trapezium cluster centred" data-coord="RA 05h 35m · Dec −05°">Orion Nebula<small>Nebula · 1,344 ly</small></button></aside>
+<div class="center-card"><p style="letter-spacing:.2em;color:var(--cyan);font-weight:800;font-size:11px">TELESCOPE VIEW</p><div class="stars"></div><h2 id="scopeTitle">Mars</h2><p id="scopeInfo">Olympus Mons in view · Sol 214</p><p style="font-family:'JetBrains Mono',monospace;font-size:12px" id="scopeCoord">RA 18h 36m · Dec −24°</p></div>
+<aside class="panel"><h4>ORBITAL CONTROLS</h4>
+<button class="toggle on" data-toggle><span>Auto-Track</span><em></em></button>
+<button class="toggle on" data-toggle><span>Deep Focus</span><em></em></button>
+<button class="toggle" data-toggle><span>Night Filter</span><em></em></button>
+<div class="row"><span>Zoom</span><b>48×</b></div><div class="row"><span>Signal</span><b style="color:var(--green)">STRONG</b></div><div class="row"><span>Next pass</span><b>21:40 MST</b></div>
+<button class="btn primary" style="width:100%;margin-top:12px" data-toast="Observation logged to Twilight Scope mission log">＋ Log Observation</button></aside></div>
+<nav class="bottomnav"><button>Home</button><button class="on">Scope</button><button>Targets</button><button>Mission</button><button>Settings</button></nav></div></section>
+
+<!-- 4 LUMA -->
+<section class="view" id="view-luma"><button class="backbtn" data-open="home">← Back to Gallery</button>
+<div class="demo"><div class="demo-top"><strong>LUMA <span>SCAN</span></strong><span class="result g">READY</span></div>
+<div class="demo-grid"><aside class="panel"><h4>LAST RESULTS</h4><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px"><button class="btn primary filt" data-f="all">All</button><button class="btn filt" data-f="g">Green</button><button class="btn filt" data-f="a">Amber</button><button class="btn filt" data-f="r">Red</button></div>
+<div id="history">
+<div class="row hist" data-s="g"><span>Door Handle · Lobby</span><span class="result g">GREEN</span></div>
+<div class="row hist" data-s="a"><span>Elevator Button 4</span><span class="result a">AMBER</span></div>
+<div class="row hist" data-s="g"><span>Desk Surface</span><span class="result g">GREEN</span></div>
+<div class="row hist" data-s="r"><span>Shared Tap Handle</span><span class="result r">RED</span></div>
+<div class="row hist" data-s="a"><span>Handrail · Stairs</span><span class="result a">AMBER</span></div></div>
+<p style="color:var(--muted);font-size:13px;line-height:1.5">Red = do not touch, notify &amp; clean first. Luma flags risk — it does not diagnose germ species on the spot.</p></aside>
+<div class="center-card"><p style="letter-spacing:.2em;color:var(--cyan);font-weight:800;font-size:11px">SURFACE SCANNER · UVA 365nm SCAN</p><div class="scanring" id="scanRing"><div><b id="scanPct" style="font-family:'JetBrains Mono',monospace;font-size:30px">0%</b><div style="color:var(--muted);font-size:12px;letter-spacing:.14em">SCAN RING</div></div></div><h2 id="scanTitle">Ready to Scan</h2><p id="scanSub">Point at a surface, hold 1–3 cm away, tap Scan.</p><div class="actions"><button class="btn primary" id="scanBtn">◎ Start Scan</button><button class="btn" data-toast="Glove advice: wear protective gloves when residue / risk is high">Glove Advice</button></div></div>
+<aside class="panel"><h4>SCAN BREAKDOWN</h4><div class="row"><span>Residue</span><b id="bdRes">—</b></div><div class="row"><span>Coverage</span><b id="bdCov">—</b></div><div class="row"><span>Risk Level</span><b id="bdRisk">—</b></div><div class="row"><span>Advice</span><b id="bdAdv">Awaiting scan</b></div><svg class="graph" viewBox="0 0 240 80" preserveAspectRatio="none" style="margin-top:10px"><polyline points="0,60 40,58 80,40 120,44 160,22 200,26 240,14" fill="none" stroke="#2dff8f" stroke-width="3"/></svg><p style="color:var(--muted);font-size:12px">Residue trend — last 7 scans</p></aside></div>
+<nav class="bottomnav"><button>Home</button><button>History</button><button class="on">Scan</button><button>Alerts</button><button>Settings</button></nav></div></section>
+
+<!-- 5 HALO -->
+<section class="view" id="view-halo"><button class="backbtn" data-open="home">← Back to Gallery</button>
+<div class="demo"><div class="demo-top"><strong>HALO <span>STAY</span></strong><div style="display:flex;gap:10px;align-items:center"><span style="color:var(--muted);font-size:13px">Suite 1204 · Dion S.</span><div class="avatar" style="background:linear-gradient(135deg,var(--gold2),var(--cyan))">H</div></div></div>
+<div class="demo-grid"><aside class="panel"><h4>ROOM CONTROLS</h4>
+<button class="toggle on" data-toggle><span>Main Lights</span><em></em></button>
+<button class="toggle on" data-toggle><span>Orbital Lamp</span><em></em></button>
+<button class="toggle" data-toggle><span>Do Not Disturb</span><em></em></button>
+<label style="font-size:13px;font-weight:700">BRIGHTNESS <span id="brightVal">70%</span><input type="range" id="bright" min="0" max="100" value="70"></label></aside>
+<div class="center-card"><p style="letter-spacing:.2em;color:var(--gold2);font-weight:800;font-size:11px">CLIMATE ORBIT</p><div class="big-orbit" style="border-color:var(--gold)"><div class="core"><span>TEMPERATURE</span><b id="tempVal">21.5°C</b><span>SUITE 1204</span></div></div><div class="actions"><button class="btn" id="tempDown">− Cooler</button><button class="btn gold" id="tempUp">+ Warmer</button></div><p style="margin-top:12px">Lighting mood: <b id="mood">Twilight Gold</b></p></div>
+<aside class="panel"><h4>CHECKOUT CARD</h4><div class="row"><span>Suite 1204</span><b>$289 / night</b></div><div class="row"><span>Nights</span><span><button class="btn" id="nightDown" style="padding:6px 12px;min-height:36px">−</button> <b id="nights">3</b> <button class="btn" id="nightUp" style="padding:6px 12px;min-height:36px">+</button></span></div><div class="row"><span>Spa access</span><b>$45</b></div><div class="row"><span>Taxes &amp; fees</span><b id="taxVal">$100</b></div><div class="row" style="font-size:17px"><span>Total</span><b id="totalVal" style="color:var(--gold2)">$1,012</b></div><button class="btn gold" style="width:100%;margin-top:10px" data-toast="Checkout confirmed for Suite 1204 — see you at 11:00">Confirm Checkout →</button><p style="color:var(--muted);font-size:12px;text-align:center">Checkout by 11:00 · Late checkout available</p></aside></div>
+<nav class="bottomnav"><button class="on">Stay</button><button>Room</button><button>Dining</button><button>Spa</button><button>Account</button></nav></div></section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+var views=['home','aurum','pulse','twilight','luma','halo'];
+function show(id){if(views.indexOf(id)<0)id='home';views.forEach(function(v){document.getElementById('view-'+v).classList.toggle('active',v===id)});document.querySelectorAll('.topnav button').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-open')===id)});if(history.replaceState)history.replaceState(null,'','#'+id);window.scrollTo({top:0,behavior:'smooth'})}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-open]');if(b){show(b.getAttribute('data-open'))}var t=e.target.closest('[data-toast]');if(t){toast(t.getAttribute('data-toast'))}var tg=e.target.closest('[data-toggle]');if(tg){tg.classList.toggle('on')}});
+var toastEl=document.getElementById('toast'),toastT;function toast(msg){toastEl.textContent=msg;toastEl.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove('show')},2600)}
+if(location.hash)show(location.hash.replace('#',''));
+// AURUM accounts
+document.querySelectorAll('[data-acct]').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('[data-acct]').forEach(function(x){x.classList.remove('active')});b.classList.add('active');document.getElementById('aurumBal').textContent='$'+Number(b.getAttribute('data-acct')).toLocaleString();document.getElementById('aurumLabel').textContent=b.getAttribute('data-label').toUpperCase()})});
+// bottom nav active toggle (demo only)
+document.querySelectorAll('.bottomnav').forEach(function(nav){nav.addEventListener('click',function(e){if(e.target.tagName==='BUTTON'){nav.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});e.target.classList.add('on')}})});
+// PULSE wave
+var wave=document.getElementById('wave');for(var i=0;i<28;i++){var bar=document.createElement('i');bar.style.height=(18+Math.random()*68)+'px';bar.style.animationDelay=(i*0.05)+'s';wave.appendChild(bar)}
+var playing=false;document.getElementById('playBtn').addEventListener('click',function(){playing=!playing;document.getElementById('pulseDemo').classList.toggle('playing',playing);this.textContent=playing?'❚❚ Pause Deck':'▶ Play Deck';toast(playing?'Deck playing — Nocturnal':'Deck paused')});
+document.querySelectorAll('.eq').forEach(function(s){s.addEventListener('input',function(){var v=document.querySelectorAll('.eq');document.getElementById('eqRead').textContent='Bass '+v[0].value+' · Treble '+v[1].value+' · Reverb '+v[2].value})});
+document.querySelectorAll('.track').forEach(function(t){t.addEventListener('click',function(){document.querySelectorAll('.track').forEach(function(x){x.classList.remove('active')});t.classList.add('active');document.getElementById('trackTitle').textContent=t.getAttribute('data-title');document.getElementById('trackMeta').textContent=t.getAttribute('data-meta');toast('Loaded: '+t.getAttribute('data-title'))})});
+// TWILIGHT targets
+document.querySelectorAll('[data-target]').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('[data-target]').forEach(function(x){x.classList.remove('active')});b.classList.add('active');document.getElementById('scopeTitle').textContent=b.getAttribute('data-target');document.getElementById('scopeInfo').textContent=b.getAttribute('data-info');document.getElementById('scopeCoord').textContent=b.getAttribute('data-coord')})});
+// LUMA scan
+var scanning=false;document.getElementById('scanBtn').addEventListener('click',function(){if(scanning)return;scanning=true;var ring=document.getElementById('scanRing'),pct=document.getElementById('scanPct');ring.classList.add('run');document.getElementById('scanTitle').textContent='Scanning surface…';document.getElementById('scanSub').textContent='Hold steady — reading residue pattern.';var p=0;var iv=setInterval(function(){p+=4;if(p>=100){p=100;clearInterval(iv);ring.classList.remove('run');scanning=false;document.getElementById('scanTitle').textContent='Scan Complete';document.getElementById('scanSub').innerHTML='Result: <span class="result g">GREEN — OK TO TOUCH</span>';document.getElementById('bdRes').textContent='Low';document.getElementById('bdCov').textContent='98%';document.getElementById('bdRisk').textContent='Low';document.getElementById('bdAdv').textContent='OK to touch · Wash hands as normal';toast('Luma Scan complete — GREEN')}pct.textContent=p+'%'},70)});
+document.querySelectorAll('.filt').forEach(function(f){f.addEventListener('click',function(){var v=f.getAttribute('data-f');document.querySelectorAll('.hist').forEach(function(h){h.style.display=(v==='all'||h.getAttribute('data-s')===v)?'flex':'none'})})});
+// HALO
+var temp=21.5;function setTemp(d){temp=Math.round((temp+d)*10)/10;document.getElementById('tempVal').textContent=temp.toFixed(1)+'°C'}
+document.getElementById('tempUp').addEventListener('click',function(){setTemp(.5)});document.getElementById('tempDown').addEventListener('click',function(){setTemp(-.5)});
+var nights=3;function calc(){var sub=289*nights+45;var tax=Math.round(sub*0.11);document.getElementById('nights').textContent=nights;document.getElementById('taxVal').textContent='$'+tax;document.getElementById('totalVal').textContent='$'+(sub+tax).toLocaleString()}
+document.getElementById('nightUp').addEventListener('click',function(){if(nights<14){nights++;calc()}});document.getElementById('nightDown').addEventListener('click',function(){if(nights>1){nights--;calc()}});calc();
+document.getElementById('bright').addEventListener('input',function(){document.getElementById('brightVal').textContent=this.value+'%';document.getElementById('mood').textContent=this.value>75?'Bright Daylight':this.value>35?'Twilight Gold':'Dim Cinema'});
+</script>
+</body></html>
